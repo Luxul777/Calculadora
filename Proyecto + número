@@ -1,0 +1,66 @@
+import tkinter as tk
+import random
+
+# Variables globales
+numero = random.randint(1, 100)
+intentos = 0
+record = None
+
+def comprobar_numero():
+    global intentos, numero, record
+
+    try:
+        entrada = int(caja.get())
+        intentos += 1
+
+        if entrada < numero:
+            mensaje.config(text="El número es mayor", fg="blue")
+        elif entrada > numero:
+            mensaje.config(text="El número es menor", fg="blue")
+        else:
+            resultado = f"¡Lo has adivinado en {intentos} intentos!"
+            if record is None or intentos < record:
+                record = intentos
+                resultado += f"\n🎉 ¡Nuevo récord: {record} intentos!"
+            else:
+                resultado += f"\nTu récord actual es: {record} intentos"
+
+            mensaje.config(text=resultado, fg="green")
+            boton.config(text="Jugar otra vez", command=reiniciar_juego)
+    except ValueError:
+        mensaje.config(text="Introduce un número válido", fg="red")
+
+def reiniciar_juego():
+    global numero, intentos
+    numero = random.randint(1, 100)
+    intentos = 0
+    mensaje.config(text="Adivina un número del 1 al 100", fg="black")
+    caja.delete(0, tk.END)
+    boton.config(text="Comprobar", command=comprobar_numero)
+
+# Crear ventana
+ventana = tk.Tk()
+ventana.title("Juego: Adivina el número")
+ventana.attributes("-fullscreen", True)  # Pantalla completa
+
+# Texto principal
+titulo = tk.Label(ventana, text="¡Adivina el número del 1 al 100!", font=("Arial", 24))
+titulo.pack(pady=20)
+
+# Entrada
+caja = tk.Entry(ventana, font=("Arial", 18))
+caja.pack(pady=10)
+
+# Botón
+boton = tk.Button(ventana, text="Comprobar", font=("Arial", 16), command=comprobar_numero)
+boton.pack(pady=10)
+
+# Mensaje
+mensaje = tk.Label(ventana, text="Adivina un número del 1 al 100", font=("Arial", 18))
+mensaje.pack(pady=20)
+
+# Botón para salir
+salir = tk.Button(ventana, text="Salir", font=("Arial", 14), command=ventana.destroy)
+salir.pack(pady=10)
+
+ventana.mainloop()
