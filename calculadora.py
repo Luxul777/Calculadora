@@ -29,7 +29,7 @@ print("6. Raiz cuadrada")
 
 opcion= input("Selecciona una opción")
 
-if opcion=="1"or"2"or"3"or"4"or"5":
+if opcion in ["1", "2", "3", "4", "5"]:
     A =float(input("Primer numero:"))
     B =float(input("Segundo numero:"))
 if opcion=="6":
@@ -52,4 +52,5 @@ if opcion=="6":
     if C >= 0:
         print("Raíz cuadrada:", math.sqrt(C))
     else:
+
         print("No se puede sacar raíz cuadrada de un número negativo.🤔")
